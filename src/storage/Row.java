@@ -1,3 +1,5 @@
+package storage;
+
 import java.util.Objects;
 
 public final class Row {
