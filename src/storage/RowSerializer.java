@@ -6,11 +6,11 @@ import java.util.Objects;
 
 public class RowSerializer {
     private static final int NAME_SIZE = 256;
-    private static final int TOTAL_SIZE = Integer.BYTES + NAME_SIZE + Integer.BYTES;
+    public static final int ROW_SIZE = Integer.BYTES + NAME_SIZE + Integer.BYTES;
 
     public static byte[] serialize(Row row) {
         Objects.requireNonNull(row, "row must not be null");
-        ByteBuffer buffer = ByteBuffer.allocate(TOTAL_SIZE);
+        ByteBuffer buffer = ByteBuffer.allocate(ROW_SIZE);
         buffer.putInt(row.getId());
 
         byte[] nameBytes = row.getName().getBytes(StandardCharsets.UTF_8);
@@ -28,7 +28,7 @@ public class RowSerializer {
 
     public static Row deserialize(byte[] data) {
         Objects.requireNonNull(data, "data must not be null");
-        if (data.length != TOTAL_SIZE) {
+        if (data.length != ROW_SIZE) {
             throw new IllegalArgumentException("Invalid data length for deserialization");
         }
 
